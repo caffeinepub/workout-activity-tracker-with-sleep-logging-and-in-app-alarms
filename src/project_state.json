@@ -1,0 +1,97 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 3,
+  "summary": "Workout app to track various activities (walking, games, cricket), including duration/amount played, plus alarm and sleep time tracking.",
+  "architectural_notes": [],
+  "known_issues": [],
+  "isFixRequest": false,
+  "imageRequirements": "## Required Images\n- Minimal fitness logo mark: dumbbell + moon icon, flat vector style, warm palette (app-logo.dim_512x512.png)\n- Subtle repeating background pattern with abstract motion lines, warm neutral tones (bg-pattern.dim_1600x900.png)\n- Set of 3 flat icons for activity types (walking, ball game, cricket bat), consistent style (activity-icons.dim_768x256.png)",
+  "existing_features": [
+    {
+      "id": "feature-add-frontend-screens-to-track-workout-activities-a-list-view-of-activity-logs-and-a-form-to-add-edit-an-activity-with-fields-activity-type-select-with-defaults-walking-game-cricket-other-date-start-time-optional-duration-minutes-and-amount-notes-text",
+      "title": "Add frontend screens to track workout activities: a list view of activity logs and a form to add/edit an activity with fields: activity type (select with defaults: Walking, Game, Cricket, Other), date, start time (optional), duration (minutes), and amount/notes (text).",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-frontend-sleep-tracking-a-sleep-log-list-and-a-form-to-add-edit-a-sleep-entry-with-sleep-start-and-sleep-end-date-time-compute-and-display-total-sleep-duration-for-each-entry-and-a-simple-summary-e-g-last-7-entries-average-duration",
+      "title": "Add frontend sleep tracking: a sleep log list and a form to add/edit a sleep entry with sleep start and sleep end (date+time). Compute and display total sleep duration for each entry and a simple summary (e.g., last 7 entries average duration).",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-an-in-app-alarm-feature-users-can-create-alarms-with-label-time-of-day-and-enabled-toggle-when-an-enabled-alarm-time-is-reached-while-the-app-is-open-the-app-must-play-a-sound-and-show-a-prominent-alarm-dialog-with-a-stop-dismiss-action",
+      "title": "Add an in-app alarm feature: users can create alarms with label, time-of-day, and enabled toggle; when an enabled alarm time is reached while the app is open, the app must play a sound and show a prominent alarm dialog with a Stop/Dismiss action.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-connect-frontend-to-backend-using-react-query-for-all-crud-operations-activities-sleep-logs-alarms-including-loading-states-error-states-and-optimistic-refresh-behavior-after-mutations",
+      "title": "Connect frontend to backend using React Query for all CRUD operations (activities, sleep logs, alarms), including loading states, error states, and optimistic/refresh behavior after mutations.",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-coherent-distinctive-visual-theme-and-apply-it-consistently-across-the-app-layout-typography-color-palette-spacing-and-component-styling-do-not-use-a-blue-purple-primary-palette",
+      "title": "Add a coherent, distinctive visual theme and apply it consistently across the app (layout, typography, color palette, spacing, and component styling). Do not use a blue/purple primary palette.",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-basic-app-navigation-with-a-persistent-header-sidebar-as-appropriate-linking-to-activities-sleep-and-alarms-plus-a-simple-dashboard-home-summary-e-g-today-s-activities-count-last-sleep-duration-next-alarm-time",
+      "title": "Add basic app navigation with a persistent header/sidebar (as appropriate) linking to: Activities, Sleep, and Alarms, plus a simple dashboard/home summary (e.g., today’s activities count, last sleep duration, next alarm time).",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Track workout/activity types (e.g., walking, games, cricket)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Record activity metrics such as duration/time played and amount of play",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "Alarm function for reminders/wake-up",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "Sleep time tracking/reporting",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-5",
+      "summary": "Implement backend data models and persistence for a workout app that stores per-user: (1) activity logs (e.g., walking, games, cricket) with date/time, duration, and a free-form “amount/notes” field; (2) sleep logs with sleep start and sleep end timestamps; (3) alarm entries with a label, time-of-day, and enabled/disabled status.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "Workout activity tracker with sleep logging and in-app alarms",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

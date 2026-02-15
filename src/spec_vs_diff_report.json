@@ -1,0 +1,126 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-14T17:20:25.662Z",
+  "summary": "The diff adds a new Motoko backend actor with user-scoped profiles (activities/sleep/alarms) plus a new React frontend with routing (Dashboard/Activities/Sleep/Alarms), Internet Identity auth gating, React Query hooks for CRUD-like operations, and in-app alarm scheduling with an audible tone + modal dialog. Several BuildRequest acceptance criteria cannot be confirmed from the truncated/omitted diff (notably full backend CRUD methods, dashboard content, activity filtering UI, sleep summary UI, and explicit alarm limitation messaging). The diff also introduces unrequested admin/access-control initialization and notification-related types/fields.",
+  "missing_requirements": [
+    {
+      "id": "REQ-1",
+      "requirement": "Backend must expose typed canister methods to create/list/update/delete activity logs, sleep logs, and alarm entries for the authenticated user (scoped by caller Principal).",
+      "reason": "The backend file excerpt shows types and some write operations (e.g., addAlarm, disableAlarm, addSleepLog) and profile get/save, but does not provide evidence of complete typed CRUD method set (list/update/delete for each entity) within the visible truncated portion.",
+      "evidence": [
+        "backend/main.mo (truncated)",
+        "frontend/src/hooks/useQueries.ts (calls actor.getActivityLogs(), actor.getCallerUserProfile(), actor.saveCallerUserProfile() but CRUD canister methods are not evidenced in backend excerpt)"
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "requirement": "Activity list supports basic filtering by activity type.",
+      "reason": "Activity form supports selecting an activity type, and ActivityList renders items, but no filtering UI/logic is shown in the provided diffs.",
+      "evidence": [
+        "frontend/src/components/activities/ActivityFormDialog.tsx (type select)",
+        "frontend/src/components/activities/ActivityList.tsx (renders list; no filter controls shown)"
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "requirement": "Sleep summary renders based on stored logs (e.g., average duration over recent entries).",
+      "reason": "SleepList computes and displays per-entry duration, and SleepFormDialog validates ranges, but no summary component/logic is shown in the provided diffs.",
+      "evidence": [
+        "frontend/src/components/sleep/SleepList.tsx (per-entry duration only; no summary shown)",
+        "frontend/src/components/sleep/SleepFormDialog.tsx (validation only)"
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "requirement": "UI clearly communicates that alarms are not guaranteed to trigger if the app is not open (no push notifications), in English.",
+      "reason": "AlarmScheduler implements in-app checking and plays a tone with a dialog, but no visible copy/message communicating the limitation is shown in the provided diffs.",
+      "evidence": [
+        "frontend/src/features/alarms/AlarmScheduler.tsx",
+        "frontend/src/components/alarms/AlarmRingingDialog.tsx",
+        "frontend/src/components/alarms/AlarmFormDialog.tsx",
+        "frontend/src/components/alarms/AlarmList.tsx (truncated)"
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "requirement": "Dashboard shows at least one summary metric from each feature area (activities, sleep, alarms).",
+      "reason": "Routes include a DashboardPage, but the dashboard contents are not shown in the diff summary, so the required summary metrics cannot be verified.",
+      "evidence": [
+        "frontend/src/App.tsx (routes DashboardPage)",
+        "frontend/src/components/AppShell.tsx (navigation)"
+      ]
+    }
+  ],
+  "hallucinated_features": [
+    {
+      "description": "Backend access-control/admin initialization using a secret token from URL parameters (caffeineAdminToken) and authorization mixins.",
+      "reason": "The BuildRequest only allows Internet Identity if authentication is used; it does not request admin secret-token bootstrapping or additional authorization frameworks.",
+      "evidence": [
+        "backend/main.mo (imports MixinAuthorization, AccessControl; checks permissions; mentions admin)",
+        "frontend/src/hooks/useActor.ts (reads caffeineAdminToken from URL and calls actor._initializeAccessControlWithSecret(adminToken))"
+      ]
+    },
+    {
+      "description": "Backend notification-related data structures (NotificationData, acknowledgmentTokens) not tied to requested features.",
+      "reason": "The BuildRequest explicitly focuses on activities, sleep logs, and in-app alarms (no push/notifications). Notification token storage is not requested.",
+      "evidence": [
+        "backend/main.mo (defines NotificationData, Token, acknowledgmentTokens)"
+      ]
+    },
+    {
+      "description": "Additional alarm fields/behavior beyond label/time-of-day/enabled (alsoRingHoursLater, alarmDay).",
+      "reason": "REQ-1 specifies alarm entries with label, time-of-day, enabled/disabled only; weekly/day and delayed re-ring flags are extra unrequested capabilities.",
+      "evidence": [
+        "backend/main.mo (AlarmEntry includes alsoRingHoursLater, alarmDay)",
+        "frontend/src/components/alarms/AlarmFormDialog.tsx (sets alsoRingHoursLater: false, alarmDay: undefined)"
+      ]
+    },
+    {
+      "description": "Profile setup dialog collects a user name but does not store it in the backend profile schema shown (UserProfile has only alarms/sleepLogs/activityLogs).",
+      "reason": "The BuildRequest did not request user profile onboarding or name capture; adding a name field UI without corresponding persisted model appears unrequested.",
+      "evidence": [
+        "frontend/src/components/auth/ProfileSetupDialog.tsx (asks for name, but mutation saves only alarms/sleepLogs/activityLogs)",
+        "backend/main.mo (UserProfile type lacks a name field in shown excerpt)"
+      ]
+    }
+  ],
+  "confidence": 0.62,
+  "changed_files": [
+    "all_files_summary.json",
+    "backend/main.mo",
+    "frontend-file-summaries.txt",
+    "frontend/index.css",
+    "frontend/index.html",
+    "frontend/src/App.tsx",
+    "frontend/src/components/AppShell.tsx",
+    "frontend/src/components/BrandMark.tsx",
+    "frontend/src/components/activities/ActivityFormDialog.tsx",
+    "frontend/src/components/activities/ActivityList.tsx",
+    "frontend/src/components/alarms/AlarmFormDialog.tsx",
+    "frontend/src/components/alarms/AlarmList.tsx",
+    "frontend/src/components/alarms/AlarmRingingDialog.tsx",
+    "frontend/src/components/auth/AuthGate.tsx",
+    "frontend/src/components/auth/LoginButton.tsx",
+    "frontend/src/components/auth/ProfileSetupDialog.tsx",
+    "frontend/src/components/common/QueryState.tsx",
+    "frontend/src/components/sleep/SleepFormDialog.tsx",
+    "frontend/src/components/sleep/SleepList.tsx",
+    "frontend/src/features/alarms/AlarmScheduler.tsx",
+    "frontend/src/features/alarms/useAlarmScheduler.ts",
+    "frontend/src/hooks/useActor.ts",
+    "frontend/src/hooks/useInternetIdentity.ts",
+    "frontend/src/hooks/useQueries.ts",
+    "frontend/src/index.css",
+    "frontend/src/main.tsx",
+    "frontend/src/pages/ActivitiesPage.tsx",
+    "frontend/src/pages/AlarmsPage.tsx",
+    "frontend/src/pages/DashboardPage.tsx",
+    "frontend/src/pages/SleepPage.tsx",
+    "frontend/src/utils/datetime.ts",
+    "frontend/src/utils/sleep.ts",
+    "frontend/src/utils/urlParams.ts",
+    "frontend/tailwind.config.js",
+    "project_state.json"
+  ]
+}

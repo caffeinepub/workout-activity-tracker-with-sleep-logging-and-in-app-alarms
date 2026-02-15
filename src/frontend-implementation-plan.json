@@ -1,0 +1,268 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Workout tracker: activities, sleep logs, and in-app alarms (frontend)",
+  "requirements": [
+    {
+      "id": "REQ-2",
+      "summary": "Activities UI: list, filter, and add/edit/delete activity logs with required fields.",
+      "acceptanceCriteria": [
+        "Users can add a new activity log and see it appear in the activity list without a page refresh.",
+        "Users can edit and delete an existing activity log from the UI.",
+        "Activity list shows key fields at a glance (type, date, duration) and supports basic filtering by activity type."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/ActivitiesPage.tsx",
+          "operation": "create",
+          "description": "Create Activities screen with: activity list (type/date/duration), type filter (Walking/Game/Cricket/Other), and actions to add/edit/delete. Use shadcn-ui components (e.g., Card, Button, Select, Input) for consistent UI; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/activities/ActivityFormDialog.tsx",
+          "operation": "create",
+          "description": "Create add/edit activity form in a dialog with fields: activity type (select defaults), date, optional start time, duration (minutes), and amount/notes; include validation and submit/cancel. Use shadcn-ui Dialog, Form controls, and Select; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/activities/ActivityList.tsx",
+          "operation": "create",
+          "description": "Create reusable list component that renders activity rows with edit/delete actions and empty state. Use shadcn-ui Table (or Card list), Button, and Badge; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/queries/activities.ts",
+          "operation": "create",
+          "description": "Add React Query hooks for activity logs (list + create + update + delete). For update/delete, implement via fetching current user profile and calling saveCallerUserProfile with modified activityLogs when dedicated backend capabilities are not available."
+        },
+        {
+          "path": "frontend/src/utils/datetime.ts",
+          "operation": "create",
+          "description": "Add date/time utilities for parsing local date + time inputs, formatting for display, and converting to/from bigint Time values used by the canister."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire Activities route into the app navigation and router so it is reachable and highlights when active. Use shadcn-ui navigation primitives where appropriate; verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "summary": "Sleep UI: list and add/edit/delete sleep logs with computed duration and a recent-average summary.",
+      "acceptanceCriteria": [
+        "Users can add/edit/delete sleep logs and see computed sleep duration per log.",
+        "UI prevents invalid sleep ranges (end must be after start) and shows a clear validation message in English.",
+        "Sleep summary renders based on stored logs (e.g., average duration over recent entries)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/SleepPage.tsx",
+          "operation": "create",
+          "description": "Create Sleep screen with sleep log list, add/edit/delete actions, and a summary section (e.g., average duration across last 7 entries). Use shadcn-ui Card, Button, and typography styles; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/sleep/SleepFormDialog.tsx",
+          "operation": "create",
+          "description": "Create dialog form to add/edit sleep entries with start/end date+time inputs; validate end > start and show an English validation message. Use shadcn-ui Dialog and form inputs; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/sleep/SleepList.tsx",
+          "operation": "create",
+          "description": "Create sleep list component that displays start, end, and computed duration per entry, with edit/delete actions and empty state. Use shadcn-ui Table (or Card list) and Button; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/queries/sleep.ts",
+          "operation": "create",
+          "description": "Add React Query hooks for sleep logs (list + create + update + delete). For update/delete, implement via saveCallerUserProfile with modified sleepLogs when dedicated backend capabilities are not available."
+        },
+        {
+          "path": "frontend/src/utils/sleep.ts",
+          "operation": "create",
+          "description": "Add helpers to compute duration from start/end timestamps, format durations (hours/minutes), and compute recent average over last N entries."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire Sleep route into the app navigation and router so it is reachable and highlights when active. Use shadcn-ui navigation primitives where appropriate; verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "summary": "In-app alarms UI and runtime trigger behavior with sound + prominent dialog and clear limitation messaging.",
+      "acceptanceCriteria": [
+        "Users can add/edit/delete alarms and toggle them enabled/disabled.",
+        "When an enabled alarm triggers (based on the user’s local device time), a modal/dialog appears and an audible alert plays; user can stop/dismiss it.",
+        "If the app is not open, alarms are not guaranteed to trigger (no push notifications), and the UI communicates this limitation clearly (in English)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/AlarmsPage.tsx",
+          "operation": "create",
+          "description": "Create Alarms screen with list + add/edit/delete + enabled toggle; include an English note explaining alarms only trigger while the app is open. Use shadcn-ui Card, Switch, Button, and Alert styles; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/alarms/AlarmFormDialog.tsx",
+          "operation": "create",
+          "description": "Create add/edit alarm dialog with label, time-of-day input (hour/minute), and enabled toggle. Use shadcn-ui Dialog, Input, and Switch; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/alarms/AlarmList.tsx",
+          "operation": "create",
+          "description": "Create alarm list component rendering label, time, enabled state, and edit/delete actions; supports toggling enabled/disabled. Use shadcn-ui Switch, Button, and list/table components; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/alarms/AlarmRingingDialog.tsx",
+          "operation": "create",
+          "description": "Create prominent modal/dialog shown when an alarm triggers with Stop/Dismiss action. Use shadcn-ui Dialog; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/features/alarms/useAlarmScheduler.ts",
+          "operation": "create",
+          "description": "Implement in-app scheduler hook that watches enabled alarms and triggers when local device time matches; when triggered, opens AlarmRingingDialog and plays an audible alert via Web Audio API (no background guarantees)."
+        },
+        {
+          "path": "frontend/src/queries/alarms.ts",
+          "operation": "create",
+          "description": "Add React Query hooks for alarms (list + create + update + delete + toggle enabled/disabled). Use addAlarm/disableAlarm when applicable; otherwise use saveCallerUserProfile with modified alarms."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire Alarms route and ensure the alarm scheduler runs while the app is open (e.g., mounted in app shell). Use shadcn-ui layout primitives if needed; verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "summary": "Connect Activities/Sleep/Alarms screens to canister via React Query with loading, errors, and post-mutation refresh/optimistic behavior.",
+      "acceptanceCriteria": [
+        "All lists (activities, sleep logs, alarms) fetch from the canister and show a loading indicator while fetching.",
+        "Mutations (create/update/delete) invalidate or update relevant queries so the UI stays consistent.",
+        "Errors from canister calls are shown to the user in English with a retry option where appropriate."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/hooks/useAuthedActor.ts",
+          "operation": "create",
+          "description": "Create a small helper hook wrapping useActor + useInternetIdentity to expose actor readiness and authentication state for React Query enablement, and to standardize handling of authorization failures (English error messaging)."
+        },
+        {
+          "path": "frontend/src/components/common/QueryState.tsx",
+          "operation": "create",
+          "description": "Create a shared component to render loading spinners, empty states, and error blocks with a Retry button. Use shadcn-ui Button and Alert components; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/ActivitiesPage.tsx",
+          "operation": "modify",
+          "description": "Integrate React Query hooks from queries/activities.ts; show loading/error/retry states, and ensure mutations refresh or optimistically update the list."
+        },
+        {
+          "path": "frontend/src/pages/SleepPage.tsx",
+          "operation": "modify",
+          "description": "Integrate React Query hooks from queries/sleep.ts; show loading/error/retry states, and ensure mutations refresh or optimistically update the list."
+        },
+        {
+          "path": "frontend/src/pages/AlarmsPage.tsx",
+          "operation": "modify",
+          "description": "Integrate React Query hooks from queries/alarms.ts; show loading/error/retry states, and ensure mutations refresh or optimistically update the list."
+        },
+        {
+          "path": "frontend/src/main.tsx",
+          "operation": "modify",
+          "description": "Ensure React Query client defaults are appropriate for the app (e.g., retry behavior and stale times for logged-in data), and fix global CSS import to correctly reference the existing Tailwind stylesheet at frontend/index.css."
+        }
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "summary": "Apply a cohesive warm visual theme (non-blue/purple primary) across layout and core UI elements.",
+      "acceptanceCriteria": [
+        "App uses a consistent theme across all screens with a clear primary/secondary palette that is not blue/purple.",
+        "Core UI elements (forms, lists, dialogs, buttons) share consistent styling and spacing.",
+        "Theme is applied to the main app shell (navigation + content area) rather than isolated components."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/index.css",
+          "operation": "modify",
+          "description": "Update CSS variables to a distinctive warm palette (e.g., amber/orange primary with warm neutrals) and adjust chart/sidebar tokens accordingly; ensure primary is not blue/purple. Add app-wide background treatment that can incorporate the generated pattern image."
+        },
+        {
+          "path": "frontend/src/components/AppShell.tsx",
+          "operation": "create",
+          "description": "Create a main app shell applying consistent spacing, typography, and background styling (including the repeating background pattern). Use shadcn-ui layout patterns and components as appropriate; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/BrandMark.tsx",
+          "operation": "create",
+          "description": "Create a small brand component that renders the generated logo image and app name in the header/sidebar. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/public/assets/generated/app-logo.dim_512x512.png",
+          "operation": "create",
+          "description": "Add generated image asset: frontend/public/assets/generated/app-logo.dim_512x512.png and wire it into the UI (e.g., BrandMark)."
+        },
+        {
+          "path": "frontend/public/assets/generated/bg-pattern.dim_1600x900.png",
+          "operation": "create",
+          "description": "Add generated image asset: frontend/public/assets/generated/bg-pattern.dim_1600x900.png and use it as a subtle repeating background in the app shell."
+        },
+        {
+          "path": "frontend/public/assets/generated/activity-icons.dim_768x256.png",
+          "operation": "create",
+          "description": "Add generated image asset: frontend/public/assets/generated/activity-icons.dim_768x256.png and use it in Activities UI (e.g., small icons next to activity type) without creating new routes."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wrap all pages with the AppShell so the theme is applied consistently across navigation and content. Use shadcn-ui components where appropriate; verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "summary": "Add navigation with persistent header/sidebar linking to Dashboard, Activities, Sleep, and Alarms; include dashboard summaries for each area.",
+      "acceptanceCriteria": [
+        "Users can navigate between Activities, Sleep, Alarms, and Dashboard without broken routes.",
+        "Dashboard shows at least one summary metric from each feature area (activities, sleep, alarms).",
+        "Navigation highlights the current section."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "create",
+          "description": "Create the app entry component with routing and navigation structure: persistent header/sidebar and routes for Dashboard, Activities, Sleep, and Alarms. Use shadcn-ui navigation components (e.g., Sidebar/Nav, Button) to highlight the active section; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/DashboardPage.tsx",
+          "operation": "create",
+          "description": "Create Dashboard with at least one summary metric from each feature: today’s activities count (or recent count), last sleep duration, and next enabled alarm time. Use shadcn-ui Card and typography; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/auth/LoginButton.tsx",
+          "operation": "create",
+          "description": "Add login/logout button using the authorization component’s frontend guidance (Internet Identity). Ensure logout clears React Query cache. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/auth/ProfileSetupDialog.tsx",
+          "operation": "create",
+          "description": "Add first-login profile setup dialog prompting for a name and saving it via saveCallerUserProfile, using the authorization component guidance to prevent modal flash. Use shadcn-ui Dialog and Input; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/auth/AuthGate.tsx",
+          "operation": "create",
+          "description": "Create an auth gate that requires login before showing any application data/screens; show a simple access prompt and/or AccessDenied view for guests. Use shadcn-ui components for consistent presentation; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/queries/dashboard.ts",
+          "operation": "create",
+          "description": "Add React Query selectors/derived helpers to compute dashboard summaries from existing queries (activities/sleep/alarms) and keep the dashboard reactive after mutations."
+        },
+        {
+          "path": "frontend/src/components/AppShell.tsx",
+          "operation": "modify",
+          "description": "Add persistent navigation UI (header/sidebar) with links to Dashboard, Activities, Sleep, and Alarms, and active-state styling consistent with the warm theme. Use shadcn-ui components; verify the component's usage instructions before implementing."
+        }
+      ]
+    }
+  ]
+}

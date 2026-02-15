@@ -1,0 +1,94 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    :root {
+        --radius: 0.75rem;
+        /* Warm amber/orange primary palette */
+        --background: 0.98 0.01 45;
+        --foreground: 0.2 0.02 45;
+        --card: 1 0 0;
+        --card-foreground: 0.2 0.02 45;
+        --popover: 1 0 0;
+        --popover-foreground: 0.2 0.02 45;
+        --primary: 0.65 0.18 45;
+        --primary-foreground: 0.98 0.01 45;
+        --secondary: 0.92 0.04 45;
+        --secondary-foreground: 0.3 0.03 45;
+        --muted: 0.94 0.02 45;
+        --muted-foreground: 0.5 0.02 45;
+        --accent: 0.88 0.12 35;
+        --accent-foreground: 0.2 0.02 45;
+        --destructive: 0.577 0.245 27.325;
+        --destructive-foreground: 0.985 0 0;
+        --border: 0.88 0.03 45;
+        --input: 0.88 0.03 45;
+        --ring: 0.65 0.18 45;
+        --chart-1: 0.65 0.18 45;
+        --chart-2: 0.6 0.15 25;
+        --chart-3: 0.55 0.12 65;
+        --chart-4: 0.7 0.2 55;
+        --chart-5: 0.5 0.1 85;
+        --sidebar: 0.96 0.02 45;
+        --sidebar-foreground: 0.25 0.02 45;
+        --sidebar-primary: 0.65 0.18 45;
+        --sidebar-primary-foreground: 0.98 0.01 45;
+        --sidebar-accent: 0.92 0.04 45;
+        --sidebar-accent-foreground: 0.3 0.03 45;
+        --sidebar-border: 0.88 0.03 45;
+        --sidebar-ring: 0.65 0.18 45;
+    }
+
+    .dark {
+        --background: 0.15 0.02 45;
+        --foreground: 0.95 0.01 45;
+        --card: 0.2 0.02 45;
+        --card-foreground: 0.95 0.01 45;
+        --popover: 0.18 0.02 45;
+        --popover-foreground: 0.95 0.01 45;
+        --primary: 0.7 0.2 45;
+        --primary-foreground: 0.15 0.02 45;
+        --secondary: 0.25 0.03 45;
+        --secondary-foreground: 0.95 0.01 45;
+        --muted: 0.25 0.03 45;
+        --muted-foreground: 0.65 0.02 45;
+        --accent: 0.35 0.08 35;
+        --accent-foreground: 0.95 0.01 45;
+        --destructive: 0.704 0.191 22.216;
+        --destructive-foreground: 0.95 0.01 45;
+        --border: 0.3 0.03 45;
+        --input: 0.3 0.03 45;
+        --ring: 0.7 0.2 45;
+        --chart-1: 0.7 0.2 45;
+        --chart-2: 0.65 0.17 25;
+        --chart-3: 0.6 0.14 65;
+        --chart-4: 0.75 0.22 55;
+        --chart-5: 0.55 0.12 85;
+        --sidebar: 0.18 0.02 45;
+        --sidebar-foreground: 0.95 0.01 45;
+        --sidebar-primary: 0.7 0.2 45;
+        --sidebar-primary-foreground: 0.15 0.02 45;
+        --sidebar-accent: 0.25 0.03 45;
+        --sidebar-accent-foreground: 0.95 0.01 45;
+        --sidebar-border: 0.3 0.03 45;
+        --sidebar-ring: 0.7 0.2 45;
+    }
+
+    * {
+        @apply border-border;
+    }
+    body {
+        @apply bg-background text-foreground;
+        font-feature-settings: "rlig" 1, "calt" 1;
+    }
+}
+
+@layer utilities {
+    .bg-pattern {
+        background-image: url('/assets/generated/bg-pattern.dim_1600x900.png');
+        background-repeat: repeat;
+        background-size: 800px 450px;
+        opacity: 0.03;
+    }
+}

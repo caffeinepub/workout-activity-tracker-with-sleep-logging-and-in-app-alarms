@@ -1,0 +1,144 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-add-frontend-screens-to-track-workout-activities-a-list-view-of-activity-logs-and-a-form-to-add-edit-an-activity-with-fields-activity-type-select-with-defaults-walking-game-cricket-other-date-start-time-optional-duration-minutes-and-amount-notes-text",
+      "featureTitle": "Add frontend screens to track workout activities: a list view of activity logs and a form to add/edit an activity with fields: activity type (select with defaults: Walking, Game, Cricket, Other), date, start time (optional), duration (minutes), and amount/notes (text).",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/activities/ActivityFormDialog.tsx",
+        "frontend/src/components/activities/ActivityList.tsx",
+        "frontend/src/pages/ActivitiesPage.tsx",
+        "frontend/src/utils/datetime.ts"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-2"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-frontend-sleep-tracking-a-sleep-log-list-and-a-form-to-add-edit-a-sleep-entry-with-sleep-start-and-sleep-end-date-time-compute-and-display-total-sleep-duration-for-each-entry-and-a-simple-summary-e-g-last-7-entries-average-duration",
+      "featureTitle": "Add frontend sleep tracking: a sleep log list and a form to add/edit a sleep entry with sleep start and sleep end (date+time). Compute and display total sleep duration for each entry and a simple summary (e.g., last 7 entries average duration).",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/sleep/SleepFormDialog.tsx",
+        "frontend/src/components/sleep/SleepList.tsx",
+        "frontend/src/pages/SleepPage.tsx",
+        "frontend/src/utils/sleep.ts"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-3"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-an-in-app-alarm-feature-users-can-create-alarms-with-label-time-of-day-and-enabled-toggle-when-an-enabled-alarm-time-is-reached-while-the-app-is-open-the-app-must-play-a-sound-and-show-a-prominent-alarm-dialog-with-a-stop-dismiss-action",
+      "featureTitle": "Add an in-app alarm feature: users can create alarms with label, time-of-day, and enabled toggle; when an enabled alarm time is reached while the app is open, the app must play a sound and show a prominent alarm dialog with a Stop/Dismiss action.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/alarms/AlarmFormDialog.tsx",
+        "frontend/src/components/alarms/AlarmList.tsx",
+        "frontend/src/components/alarms/AlarmRingingDialog.tsx",
+        "frontend/src/features/alarms/useAlarmScheduler.ts",
+        "frontend/src/pages/AlarmsPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-4"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-connect-frontend-to-backend-using-react-query-for-all-crud-operations-activities-sleep-logs-alarms-including-loading-states-error-states-and-optimistic-refresh-behavior-after-mutations",
+      "featureTitle": "Connect frontend to backend using React Query for all CRUD operations (activities, sleep logs, alarms), including loading states, error states, and optimistic/refresh behavior after mutations.",
+      "files": [
+        "frontend/src/components/common/QueryState.tsx",
+        "frontend/src/main.tsx",
+        "frontend/src/pages/ActivitiesPage.tsx",
+        "frontend/src/pages/AlarmsPage.tsx",
+        "frontend/src/pages/SleepPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-5"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-a-coherent-distinctive-visual-theme-and-apply-it-consistently-across-the-app-layout-typography-color-palette-spacing-and-component-styling-do-not-use-a-blue-purple-primary-palette",
+      "featureTitle": "Add a coherent, distinctive visual theme and apply it consistently across the app (layout, typography, color palette, spacing, and component styling). Do not use a blue/purple primary palette.",
+      "files": [
+        "frontend/index.css",
+        "frontend/src/App.tsx",
+        "frontend/src/components/AppShell.tsx",
+        "frontend/src/components/BrandMark.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-6"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-basic-app-navigation-with-a-persistent-header-sidebar-as-appropriate-linking-to-activities-sleep-and-alarms-plus-a-simple-dashboard-home-summary-e-g-today-s-activities-count-last-sleep-duration-next-alarm-time",
+      "featureTitle": "Add basic app navigation with a persistent header/sidebar (as appropriate) linking to: Activities, Sleep, and Alarms, plus a simple dashboard/home summary (e.g., today’s activities count, last sleep duration, next alarm time).",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/AppShell.tsx",
+        "frontend/src/components/auth/AuthGate.tsx",
+        "frontend/src/components/auth/LoginButton.tsx",
+        "frontend/src/components/auth/ProfileSetupDialog.tsx",
+        "frontend/src/pages/DashboardPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-7"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

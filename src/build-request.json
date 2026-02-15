@@ -1,0 +1,144 @@
+{
+  "kind": "build_request",
+  "title": "Workout activity tracker with sleep logging and in-app alarms",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Implement backend data models and persistence for a workout app that stores per-user: (1) activity logs (e.g., walking, games, cricket) with date/time, duration, and a free-form “amount/notes” field; (2) sleep logs with sleep start and sleep end timestamps; (3) alarm entries with a label, time-of-day, and enabled/disabled status.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Create an app that means all our workout activities, like walking, game, cricket, how much we play, time, and also have the alarm function also. And that gives our sleeping timeing means it's should be an   work out app"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Backend exposes typed canister methods to create/list/update/delete activity logs for the authenticated user.",
+        "Backend exposes typed canister methods to create/list/update/delete sleep logs for the authenticated user.",
+        "Backend exposes typed canister methods to create/list/update/delete alarm entries for the authenticated user.",
+        "All stored data is scoped by caller Principal so different users cannot read/write each other’s data."
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Add frontend screens to track workout activities: a list view of activity logs and a form to add/edit an activity with fields: activity type (select with defaults: Walking, Game, Cricket, Other), date, start time (optional), duration (minutes), and amount/notes (text).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "all our workout activities, like walking, game, cricket, how much we play, time"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Users can add a new activity log and see it appear in the activity list without a page refresh.",
+        "Users can edit and delete an existing activity log from the UI.",
+        "Activity list shows key fields at a glance (type, date, duration) and supports basic filtering by activity type."
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Add frontend sleep tracking: a sleep log list and a form to add/edit a sleep entry with sleep start and sleep end (date+time). Compute and display total sleep duration for each entry and a simple summary (e.g., last 7 entries average duration).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "And that gives our sleeping timeing"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Users can add/edit/delete sleep logs and see computed sleep duration per log.",
+        "UI prevents invalid sleep ranges (end must be after start) and shows a clear validation message in English.",
+        "Sleep summary renders based on stored logs (e.g., average duration over recent entries)."
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "Add an in-app alarm feature: users can create alarms with label, time-of-day, and enabled toggle; when an enabled alarm time is reached while the app is open, the app must play a sound and show a prominent alarm dialog with a Stop/Dismiss action.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "also have the alarm function also"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Users can add/edit/delete alarms and toggle them enabled/disabled.",
+        "When an enabled alarm triggers (based on the user’s local device time), a modal/dialog appears and an audible alert plays; user can stop/dismiss it.",
+        "If the app is not open, alarms are not guaranteed to trigger (no push notifications), and the UI communicates this limitation clearly (in English)."
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "text": "Connect frontend to backend using React Query for all CRUD operations (activities, sleep logs, alarms), including loading states, error states, and optimistic/refresh behavior after mutations.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ]
+      },
+      "acceptanceCriteria": [
+        "All lists (activities, sleep logs, alarms) fetch from the canister and show a loading indicator while fetching.",
+        "Mutations (create/update/delete) invalidate or update relevant queries so the UI stays consistent.",
+        "Errors from canister calls are shown to the user in English with a retry option where appropriate."
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "text": "Add a coherent, distinctive visual theme and apply it consistently across the app (layout, typography, color palette, spacing, and component styling). Do not use a blue/purple primary palette.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ]
+      },
+      "acceptanceCriteria": [
+        "App uses a consistent theme across all screens with a clear primary/secondary palette that is not blue/purple.",
+        "Core UI elements (forms, lists, dialogs, buttons) share consistent styling and spacing.",
+        "Theme is applied to the main app shell (navigation + content area) rather than isolated components."
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "text": "Add basic app navigation with a persistent header/sidebar (as appropriate) linking to: Activities, Sleep, and Alarms, plus a simple dashboard/home summary (e.g., today’s activities count, last sleep duration, next alarm time).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Users can navigate between Activities, Sleep, Alarms, and Dashboard without broken routes.",
+        "Dashboard shows at least one summary metric from each feature area (activities, sleep, alarms).",
+        "Navigation highlights the current section."
+      ]
+    }
+  ],
+  "constraints": [
+    "Backend must remain a single Motoko actor (all logic in the main actor file).",
+    "Do not edit files under frontend immutablePaths; compose existing UI components instead.",
+    "No external databases or third-party auth providers; only Internet Identity is allowed if authentication is used.",
+    "No push notifications, SMS, email, or real-time WebSocket features for alarms."
+  ],
+  "nonGoals": [
+    "Automatic activity detection via sensors (pedometer/GPS) is out of scope; activities are manually logged.",
+    "Automatic sleep detection is out of scope; sleep is manually logged.",
+    "Cross-device/background alarms when the app is closed are out of scope."
+  ],
+  "imageRequirements": {
+    "required": [
+      "Minimal fitness logo mark: dumbbell + moon icon, flat vector style, warm palette (app-logo.dim_512x512.png)",
+      "Subtle repeating background pattern with abstract motion lines, warm neutral tones (bg-pattern.dim_1600x900.png)",
+      "Set of 3 flat icons for activity types (walking, ball game, cricket bat), consistent style (activity-icons.dim_768x256.png)"
+    ],
+    "edits": []
+  }
+}
